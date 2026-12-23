@@ -1,0 +1,86 @@
+<main class="login-page">
+  <div class="login-shell">
+    <app-default-login-layout></app-default-login-layout>
+
+    <section class="auth-panel" aria-labelledby="login-title">
+      <header class="portal-header">
+        <span>PORTAL DA CONTA</span>
+        <span class="access-badge">ACESSO</span>
+      </header>
+
+      <form class="login-form" (ngSubmit)="submit()">
+        <div class="form-intro">
+          <span class="step-icon">
+            <img src="/assets/nexo/cadeado.svg" alt="" />
+          </span>
+          <h2 id="login-title">Entre na sua conta</h2>
+          <p>Use seu e-mail e sua senha para acessar o Nexo.</p>
+        </div>
+
+        <div class="fields">
+          <label class="field">
+            <span>E-mail</span>
+            <span class="input-wrap">
+              <img src="/assets/nexo/email.svg" alt="" />
+              <input
+                type="email"
+                name="email"
+                [(ngModel)]="email"
+                placeholder="nome@exemplo.com"
+                autocomplete="email"
+              />
+            </span>
+          </label>
+
+          <label class="field">
+            <span>Senha</span>
+            <span class="input-wrap">
+              <img src="/assets/nexo/cadeado-campo.svg" alt="" />
+              <input
+                [type]="passwordVisible ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="password"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+              />
+              <button
+                class="password-toggle"
+                type="button"
+                (click)="togglePassword()"
+                [attr.aria-label]="passwordVisible ? 'Ocultar senha' : 'Mostrar senha'"
+              >
+                <img src="/assets/nexo/mostrar-senha.svg" alt="" />
+              </button>
+            </span>
+          </label>
+
+          <div class="access-options">
+            <label class="remember">
+              <input type="checkbox" name="remember" [(ngModel)]="remember" />
+              <span>Manter conectado</span>
+            </label>
+            <a href="#" (click)="$event.preventDefault()">Esqueci minha senha</a>
+          </div>
+
+          <button class="submit-button" type="submit">
+            <span>Entrar</span>
+            <img src="/assets/nexo/seta-direita.svg" alt="" />
+          </button>
+        </div>
+
+        <p class="create-account">
+          Ainda não tem conta?
+          <a href="#" (click)="$event.preventDefault()">Criar conta</a>
+        </p>
+      </form>
+
+      <footer class="portal-footer">
+        <span></span>
+        <div>
+          <span>© Nexo</span>
+          <a href="#" (click)="$event.preventDefault()">Fale com o suporte</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+</main>

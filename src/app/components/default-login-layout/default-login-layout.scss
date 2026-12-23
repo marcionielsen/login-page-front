@@ -1,0 +1,97 @@
+.brand-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 500px;
+  min-height: 760px;
+  padding: 40px 40px 38px;
+  overflow: hidden;
+  border-radius: 26px;
+  color: #fff;
+  background: linear-gradient(101deg, #091d52 8%, #153e9b 56%, #205bc5 91%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.brand-mark img {
+  width: 24px;
+  height: 24px;
+}
+
+.brand-name {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+.brand-orbit {
+  position: absolute;
+  top: 206px;
+  left: 40px;
+  width: 420px;
+  height: 348px;
+  max-width: none;
+  object-fit: contain;
+}
+
+.brand-message {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+}
+
+.brand-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #bdd2ff;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand-eyebrow img {
+  width: 6px;
+  height: 6px;
+}
+
+.brand-message h1 {
+  margin: 0;
+  font-size: 48px;
+  line-height: 50px;
+  letter-spacing: -1.5px;
+  font-weight: 700;
+}
+
+.brand-message p {
+  max-width: 330px;
+  margin: 0;
+  color: #d7e7ff;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (max-width: 900px) {
+  .brand-panel {
+    display: none;
+  }
+}

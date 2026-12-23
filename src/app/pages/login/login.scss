@@ -1,0 +1,292 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #dfe7f1;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.login-shell {
+  display: grid;
+  grid-template-columns: 500px 720px;
+  width: 1240px;
+  max-width: calc(100vw - 40px);
+  min-height: 800px;
+  padding: 20px;
+  border-radius: 26px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.auth-panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 760px;
+  padding: 30px 160px 23px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.portal-header,
+.portal-footer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 400px;
+}
+
+.portal-header > span:first-child {
+  color: #4e607d;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.access-badge {
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 10px;
+  border-radius: 20px;
+  color: #174db6;
+  background: #eaf1ff;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.login-form {
+  align-self: center;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.form-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.step-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 13px;
+  background: #eaf1ff;
+}
+
+.step-icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.form-intro h2 {
+  margin: 0;
+  color: #102044;
+  font-size: 38px;
+  line-height: 45px;
+  letter-spacing: -1.1px;
+}
+
+.form-intro p {
+  margin: 0;
+  color: #4e607d;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #102044;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.input-wrap {
+  height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid #c6d3e8;
+  border-radius: 9px;
+  background: #f1f6fa;
+}
+
+.input-wrap:focus-within {
+  border-color: #174db6;
+  box-shadow: 0 0 0 3px rgba(23, 77, 182, 0.1);
+}
+
+.input-wrap > img {
+  width: 18px;
+  height: 18px;
+}
+
+.input-wrap input {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #102044;
+  font: inherit;
+  font-weight: 400;
+}
+
+.input-wrap input::placeholder {
+  color: #4e607d;
+  opacity: 1;
+}
+
+.password-toggle {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  flex: 0 0 18px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.password-toggle img {
+  width: 18px;
+  height: 18px;
+}
+
+.access-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+  color: #4e607d;
+  font-size: 14px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #174db6;
+}
+
+a {
+  color: #174db6;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.submit-button {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #174db6;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  background: #123f97;
+}
+
+.submit-button img {
+  width: 18px;
+  height: 18px;
+}
+
+.create-account {
+  margin: 0;
+  text-align: center;
+  color: #4e607d;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.portal-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 400px;
+  color: #4e607d;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.portal-footer > span {
+  width: 100%;
+  height: 1px;
+  background: #dee6f3;
+}
+
+.portal-footer > div {
+  font-weight: 500;
+}
+
+.portal-footer a {
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    padding: 0;
+  }
+
+  .login-shell {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .auth-panel {
+    min-height: 100vh;
+    padding: 24px 20px;
+  }
+
+  .portal-header,
+  .login-form,
+  .portal-footer {
+    width: 100%;
+  }
+
+  .login-form {
+    max-width: 400px;
+    justify-self: center;
+  }
+}
