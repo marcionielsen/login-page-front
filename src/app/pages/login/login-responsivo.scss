@@ -1,0 +1,128 @@
+// Ajustes de login.scss por altura e largura da tela; carregar depois dele.
+// Telas baixas: compacta o layout para a página caber sem scroll vertical.
+@media (max-height: 899px) {
+  .login-page {
+    padding: 12px;
+  }
+
+  .login-shell {
+    min-height: calc(100dvh - 24px);
+    padding: 12px 0 12px 12px;
+  }
+
+  .auth-panel {
+    row-gap: 12px;
+    padding: 20px 0 16px;
+  }
+
+  .login-form {
+    gap: 14px;
+  }
+
+  .form-intro {
+    gap: 6px;
+  }
+
+  .step-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .form-intro h2 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+
+  .form-intro p {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .field {
+    gap: 4px;
+  }
+
+  .input-wrap {
+    height: 42px;
+  }
+
+  .submit-button {
+    height: 46px;
+    margin-top: 6px;
+  }
+}
+
+@media (max-height: 735px) {
+  .login-page {
+    padding: 8px;
+  }
+
+  .login-shell {
+    min-height: calc(100dvh - 16px);
+    padding: 8px 0 8px 8px;
+  }
+
+  .auth-panel {
+    row-gap: 8px;
+    padding: 12px 0;
+  }
+
+  .login-form {
+    gap: 10px;
+  }
+
+  .step-icon {
+    display: none;
+  }
+
+  .form-intro h2 {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .fields,
+  .field {
+    gap: 2px;
+  }
+
+  .input-wrap {
+    height: 38px;
+  }
+
+  .submit-button {
+    height: 40px;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    padding: 0;
+  }
+
+  .login-shell {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 100dvh;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .auth-panel {
+    min-height: 100dvh;
+    padding: 24px 20px;
+  }
+
+  .portal-header,
+  .login-form,
+  .portal-footer,
+  .portal-footer > div {
+    width: 100%;
+  }
+
+  .login-form {
+    max-width: 400px;
+    justify-self: center;
+  }
+}

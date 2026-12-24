@@ -1,0 +1,160 @@
+<main class="login-page">
+  <div class="login-shell">
+    <app-default-login-layout></app-default-login-layout>
+
+    <section class="auth-panel" aria-labelledby="criar-conta-title">
+      <header class="portal-header">
+        <span>PORTAL DA CONTA</span>
+        <span class="access-badge">CADASTRO</span>
+      </header>
+
+      <form class="login-form" #form="ngForm" (ngSubmit)="submit(form)">
+        <div class="form-intro">
+          <span class="step-icon">
+            <img src="/assets/nexo/pessoa.svg" alt="" />
+          </span>
+          <h2 id="criar-conta-title">Sua conta foi criada com sucesso!</h2>
+          <p>Clique no botão abaixo para voltar para a página de login.</p>
+        </div>
+
+        <div class="fields">
+          <!-- <div class="field">
+            <label for="name">Nome completo</label>
+            <span class="input-wrap">
+              <img src="/assets/nexo/pessoa-campo.svg" alt="" />
+              <input
+                id="name"
+                type="text"
+                name="name"
+                [(ngModel)]="name"
+                #nameField="ngModel"
+                placeholder="Digite seu nome"
+                autocomplete="name"
+                required
+              />
+            </span>
+            <div class="field-message">
+              @if (form.submitted && nameField.invalid) {
+                <p class="field-error" role="alert">{{this.CAMPO_NOME_OBRIGATORIO}}</p>
+              }
+            </div>
+          </div> -->
+
+          <!-- <div class="field">
+            <label for="email">E-mail</label>
+            <span class="input-wrap">
+              <img src="/assets/nexo/email.svg" alt="" />
+              <input
+                id="email"
+                type="email"
+                name="email"
+                [(ngModel)]="email"
+                #emailField="ngModel"
+                email
+                placeholder="nome@exemplo.com"
+                autocomplete="email"
+                required
+              />
+            </span>
+            <div class="field-message">
+              @if (form.submitted && emailField.hasError('required')) {
+                <p class="field-error" role="alert">{{this.CAMPO_EMAIL_OBRIGATORIO}}</p>
+              } @else if (form.submitted && emailField.hasError('email')) {
+                <p class="field-error" role="alert">{{this.CAMPO_EMAIL_INVALIDO}} </p>
+              }
+            </div>
+          </div> -->
+
+          <!-- <div class="field">
+            <label for="password">Senha</label>
+            <span class="input-wrap">
+              <img src="/assets/nexo/cadeado-campo.svg" alt="" />
+              <input
+                id="password"
+                [type]="passwordVisible ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="password"
+                #passwordField="ngModel"
+                placeholder="Crie uma senha"
+                autocomplete="new-password"
+                aria-describedby="password-hint"
+                minlength="8"
+                required
+              />
+              <button
+                class="password-toggle"
+                type="button"
+                (click)="togglePassword()"
+                [attr.aria-label]="passwordVisible ? 'Ocultar senha' : 'Mostrar senha'"
+              >
+                <img src="/assets/nexo/mostrar-senha.svg" alt="" />
+              </button>
+            </span>
+            <div class="field-message" id="password-hint" aria-live="polite">
+              @if (form.submitted && passwordField.hasError('required')) {
+                <p class="field-error">{{this.CAMPO_SENHA_OBRIGATORIO}}</p>
+              } @else {
+                <p class="field-hint" [class.field-error]="form.submitted && passwordField.invalid">
+                  Use pelo menos 8 caracteres.
+                </p>
+              }
+            </div>
+          </div> -->
+
+          <!-- <div class="field">
+            <label for="confirmPassword">Confirmar Senha</label>
+            <span class="input-wrap">
+              <img src="/assets/nexo/cadeado-campo.svg" alt="" />
+              <input
+                id="confirmPassword"
+                [type]="confirmPasswordVisible ? 'text' : 'password'"
+                name="confirmPassword"
+                [(ngModel)]="confirmPassword"
+                #confirmPasswordField="ngModel"
+                placeholder="Confirme sua senha"
+                autocomplete="new-password"
+                aria-describedby="confirm-password-error"
+                minlength="8"
+                [attr.aria-invalid]="passwordMismatch"
+                required
+              />
+              <button
+                class="password-toggle"
+                type="button"
+                (click)="toggleConfirmPassword()"
+                [attr.aria-label]="confirmPasswordVisible ? 'Ocultar senha' : 'Mostrar senha'"
+              >
+                <img src="/assets/nexo/mostrar-senha.svg" alt="" />
+              </button>
+            </span>
+            <div class="field-message" id="confirm-password-error" aria-live="polite">
+              @if (form.submitted && confirmPasswordField.hasError('required')) {
+                <p class="field-error">{{this.CAMPO_CONFIRMAR_SENHA_OBRIGATORIO}}</p>
+              } @else if (passwordMismatch) {
+                <p class="field-error">{{this.SENHAS_NAO_CONFEREM}}</p>
+              }
+            </div>
+          </div> -->
+
+          <button class="submit-button" type="submit">
+            <span>Login</span>
+            <img src="/assets/nexo/seta-direita.svg" alt="" />
+          </button>
+        </div>
+
+        <!-- <p class="sign-in">
+          Já tem conta?
+          <a routerLink="/login">Login</a>
+        </p> -->
+      </form>
+
+      <footer class="portal-footer">
+        <span></span>
+        <div>
+          <span>© Nexo</span>
+          <a href="#" (click)="$event.preventDefault()">Fale com o suporte</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+</main>

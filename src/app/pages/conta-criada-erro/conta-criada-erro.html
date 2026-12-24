@@ -1,0 +1,42 @@
+<main class="login-page">
+  <div class="login-shell">
+    <app-default-login-layout></app-default-login-layout>
+
+    <section class="auth-panel" aria-labelledby="criar-conta-title">
+      <header class="portal-header">
+        <span>PORTAL DA CONTA</span>
+        <span class="access-badge">CADASTRO</span>
+      </header>
+
+      <form class="login-form" #form="ngForm" (ngSubmit)="submit(form)">
+        <div class="form-intro">
+          <span class="step-icon">
+            <img src="/assets/nexo/pessoa.svg" alt="" />
+          </span>
+          <h2 id="criar-conta-title">Erro ao cadastrar sua conta!</h2>
+          <p>Já existe uma conta vinculada ao e-mail informado.</p>
+          <p>Se você esqueceu sua senha, volte para a página de login e utilize a opção "Esqueci minha senha".</p>
+          <br>
+          <p>Clique no botão abaixo para voltar para a página de login.</p>
+        </div>
+
+        <div class="fields">
+
+          <button class="submit-button" type="submit">
+            <span>Login</span>
+            <img src="/assets/nexo/seta-direita.svg" alt="" />
+          </button>
+        </div>
+
+      </form>
+
+      <footer class="portal-footer">
+        <span></span>
+        <div>
+          <span>© Nexo</span>
+          <a href="#" (click)="$event.preventDefault()">Fale com o suporte</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+</main>
