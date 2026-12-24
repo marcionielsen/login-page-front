@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ReenviarLinkRecuperacao } from './reenviar-link-recuperacao';
+import { ValidarCodigoOtp } from './validar-codigo-otp';
 
-describe('ReenviarLinkRecuperacao', () => {
-  let component: ReenviarLinkRecuperacao;
-  let fixture: ComponentFixture<ReenviarLinkRecuperacao>;
+describe('ValidarCodigoOtp', () => {
+  let component: ValidarCodigoOtp;
+  let fixture: ComponentFixture<ValidarCodigoOtp>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ReenviarLinkRecuperacao],
+      imports: [ValidarCodigoOtp],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ReenviarLinkRecuperacao);
+    fixture = TestBed.createComponent(ValidarCodigoOtp);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

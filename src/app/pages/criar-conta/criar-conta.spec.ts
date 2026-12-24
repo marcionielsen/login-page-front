@@ -68,9 +68,18 @@ describe('CriarConta', () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  it('should navigate to login when the form is valid', async () => {
+  it('should navigate to the success page when the account is created', async () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    component.contaCriadaComSucesso = true;
     expect(await fill(valid)).toEqual([]);
-    expect(navigate).toHaveBeenCalledWith(['/login']);
+    expect(navigate).toHaveBeenCalledWith(['/conta-criada-sucesso']);
   });
+
+  it('should navigate to the error page when the account is not created', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    component.contaCriadaComSucesso = false;
+    expect(await fill(valid)).toEqual([]);
+    expect(navigate).toHaveBeenCalledWith(['/conta-criada-erro']);
+  });
+
 });

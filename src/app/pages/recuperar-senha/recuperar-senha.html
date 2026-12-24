@@ -1,1 +1,68 @@
-<p>recuperar-senha works!</p>
+<main class="login-page">
+  <div class="login-shell">
+    <app-default-login-layout></app-default-login-layout>
+
+    <section class="auth-panel" aria-labelledby="recuperar-senha-title">
+      <header class="portal-header">
+        <span>PORTAL DA CONTA</span>
+        <span class="access-badge">RECUPERAÇÃO</span>
+      </header>
+
+      <form class="login-form" #form="ngForm" (ngSubmit)="submit(form)">
+        <div class="form-intro">
+          <span class="step-icon">
+            <img src="/assets/nexo/chave.svg" alt="" />
+          </span>
+          <h2 id="recuperar-senha-title">Recupere sua senha</h2>
+          <p>Informe o e-mail da sua conta para receber um link de redefinição.</p>
+        </div>
+
+        <div class="fields">
+          <div class="field">
+            <label for="email">E-mail</label>
+            <span class="input-wrap">
+              <img src="/assets/nexo/email.svg" alt="" />
+              <input
+                id="email"
+                type="email"
+                name="email"
+                [(ngModel)]="email"
+                #emailField="ngModel"
+                email
+                placeholder="nome@exemplo.com"
+                autocomplete="email"
+                aria-describedby="email-error"
+                required
+              />
+            </span>
+            <div class="field-message" id="email-error" aria-live="polite">
+              @if (form.submitted && emailField.hasError('required')) {
+                <p class="field-error">{{ CAMPO_EMAIL_OBRIGATORIO }}</p>
+              } @else if (form.submitted && emailField.hasError('email')) {
+                <p class="field-error">{{ CAMPO_EMAIL_INVALIDO }}</p>
+              }
+            </div>
+          </div>
+
+          <button class="submit-button" type="submit">
+            <span>Enviar link</span>
+            <img src="/assets/nexo/seta-direita.svg" alt="" />
+          </button>
+        </div>
+
+        <a class="back-link" routerLink="/login">
+          <img src="/assets/nexo/seta-esquerda.svg" alt="" />
+          <span>Voltar para entrar</span>
+        </a>
+      </form>
+
+      <footer class="portal-footer">
+        <span></span>
+        <div>
+          <span>© Nexo</span>
+          <a href="#" (click)="$event.preventDefault()">Fale com o suporte</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+</main>

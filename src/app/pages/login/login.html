@@ -37,9 +37,9 @@
             </span>
             <div class="field-message" id="email-error" aria-live="polite">
               @if (form.submitted && emailField.hasError('required')) {
-                <p class="field-error">{{ CAMPO_EMAIL_OBRIGATORIO }}</p>
+                <p class="field-error">{{ this.CAMPO_EMAIL_OBRIGATORIO }}</p>
               } @else if (form.submitted && emailField.hasError('email')) {
-                <p class="field-error">{{ CAMPO_EMAIL_INVALIDO }}</p>
+                <p class="field-error">{{ this.CAMPO_EMAIL_INVALIDO }}</p>
               }
             </div>
           </div>
@@ -70,7 +70,7 @@
             </span>
             <div class="field-message" id="password-error" aria-live="polite">
               @if (form.submitted && passwordField.hasError('required')) {
-                <p class="field-error">{{ CAMPO_SENHA_OBRIGATORIO }}</p>
+                <p class="field-error">{{ this.CAMPO_SENHA_OBRIGATORIO }}</p>
               }
             </div>
           </div>
@@ -80,7 +80,8 @@
               <input type="checkbox" name="remember" [(ngModel)]="remember" />
               <span>Manter conectado</span>
             </label>
-            <a href="#" (click)="$event.preventDefault()">Esqueci minha senha</a>
+            <a routerLink="/recuperar-senha">Esqueci minha senha</a>
+
           </div>
 
           <button class="submit-button" type="submit">
@@ -91,7 +92,6 @@
 
         <p class="create-account">
           Ainda não tem conta?
-          <!-- <a href="#" (click)="$event.preventDefault()">Criar conta</a> -->
            <a routerLink="/criar-conta">Criar conta</a>
         </p>
       </form>
