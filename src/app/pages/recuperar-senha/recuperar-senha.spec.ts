@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RecuperarSenha } from './recuperar-senha';
 
 describe('RecuperarSenha', () => {
@@ -40,8 +40,10 @@ describe('RecuperarSenha', () => {
     expect(await submitWith('ana')).toEqual([component.CAMPO_EMAIL_INVALIDO]);
   });
 
-  it('should show no errors when the e-mail is valid', async () => {
+  it('should navigate to the code page when the e-mail is valid', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     expect(await submitWith('ana@exemplo.com')).toEqual([]);
+    expect(navigate).toHaveBeenCalledWith(['/validar-codigo-otp']);
   });
 
   it('should link back to login', () => {

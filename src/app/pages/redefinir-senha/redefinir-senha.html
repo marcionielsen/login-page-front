@@ -1,1 +1,112 @@
-<p>redefinir-senha works!</p>
+<main class="login-page">
+  <div class="login-shell">
+    <app-default-login-layout></app-default-login-layout>
+
+    <section class="auth-panel" aria-labelledby="redefinir-senha-title">
+      <header class="portal-header">
+        <span>PORTAL DA CONTA</span>
+        <span class="access-badge">RECUPERAÇÃO</span>
+      </header>
+
+      <form class="login-form" #form="ngForm" (ngSubmit)="submit(form)">
+        <div class="form-intro">
+          <span class="step-icon">
+            <img src="/assets/nexo/escudo.svg" alt="" />
+          </span>
+          <h2 id="redefinir-senha-title">Crie uma nova senha</h2>
+          <p>Escolha uma senha diferente da que você usava antes.</p>
+        </div>
+
+        <div class="fields">
+          <div class="field">
+            <label for="password">Nova senha</label>
+            <span class="input-wrap">
+              <img src="/assets/nexo/cadeado-campo.svg" alt="" />
+              <input
+                id="password"
+                [type]="passwordVisible ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="password"
+                #passwordField="ngModel"
+                placeholder="Digite a nova senha"
+                autocomplete="new-password"
+                aria-describedby="password-hint"
+                minlength="8"
+                required
+              />
+              <button
+                class="password-toggle"
+                type="button"
+                (click)="togglePassword()"
+                [attr.aria-label]="passwordVisible ? 'Ocultar senha' : 'Mostrar senha'"
+              >
+                <img src="/assets/nexo/mostrar-senha.svg" alt="" />
+              </button>
+            </span>
+            <div class="field-message" id="password-hint" aria-live="polite">
+              @if (form.submitted && passwordField.hasError('required')) {
+                <p class="field-error">{{ this.CAMPO_NOVA_SENHA_OBRIGATORIO }}</p>
+              } @else {
+                <p class="field-hint" [class.field-error]="form.submitted && passwordField.invalid">
+                  Use pelo menos 8 caracteres.
+                </p>
+              }
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirmar nova senha</label>
+            <span class="input-wrap">
+              <img src="/assets/nexo/cadeado-campo.svg" alt="" />
+              <input
+                id="confirmPassword"
+                [type]="confirmPasswordVisible ? 'text' : 'password'"
+                name="confirmPassword"
+                [(ngModel)]="confirmPassword"
+                #confirmPasswordField="ngModel"
+                placeholder="Digite a nova senha novamente"
+                autocomplete="new-password"
+                aria-describedby="confirm-password-error"
+                [attr.aria-invalid]="passwordMismatch"
+                required
+              />
+              <button
+                class="password-toggle"
+                type="button"
+                (click)="toggleConfirmPassword()"
+                [attr.aria-label]="confirmPasswordVisible ? 'Ocultar senha' : 'Mostrar senha'"
+              >
+                <img src="/assets/nexo/mostrar-senha.svg" alt="" />
+              </button>
+            </span>
+            <div class="field-message" id="confirm-password-error" aria-live="polite">
+              @if (form.submitted && confirmPasswordField.hasError('required')) {
+                <p class="field-error">{{ this.CAMPO_CONFIRMAR_SENHA_OBRIGATORIO }}</p>
+              } @else if (passwordMismatch) {
+                <p class="field-error">{{ this.SENHAS_NAO_CONFEREM }}</p>
+              }
+            </div>
+          </div>
+
+          <button class="submit-button" type="submit">
+            <span>Salvar nova senha</span>
+            <img src="/assets/nexo/seta-direita.svg" alt="" />
+          </button>
+        </div>
+
+        <a class="back-link" routerLink="/login">
+          <img src="/assets/nexo/seta-esquerda.svg" alt="" />
+          <span>Voltar para login</span>
+        </a>
+      </form>
+
+      <footer class="portal-footer">
+        <span></span>
+        <div>
+          <span>© Nexo</span>
+          <a href="#" (click)="$event.preventDefault()">Fale com o suporte</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+</main>

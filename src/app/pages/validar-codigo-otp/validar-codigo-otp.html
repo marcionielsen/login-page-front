@@ -1,1 +1,85 @@
-<p>validar-codigo-otp works!</p>
+<main class="login-page">
+  <div class="login-shell">
+    <app-default-login-layout></app-default-login-layout>
+
+    <section class="auth-panel" aria-labelledby="validar-codigo-otp-title">
+      <header class="portal-header">
+        <span>PORTAL DA CONTA</span>
+        <span class="access-badge">RECUPERAÇÃO</span>
+      </header>
+
+      <form class="login-form" #form="ngForm" (ngSubmit)="submit(form)">
+        <div class="login-form">
+          <div class="form-intro">
+            <span class="step-icon">
+              <img src="/assets/nexo/email-etapa.svg" alt="" />
+            </span>
+            <h2 id="validar-codigo-otp-title">Confira seu e-mail</h2>
+            <p>
+              Se houver uma conta associada ao e-mail informado, você receberá um link para redefinir sua
+              senha.
+            </p>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="email">Código OTP</label>
+              <span class="input-wrap">
+                <img src="/assets/nexo/email.svg" alt="" />
+                <input
+                  id="otpCode"
+                  type="otpCode"
+                  name="otpCode"
+                  [(ngModel)]="otpCode"
+                  #otpCodeField="ngModel"
+                  placeholder="Código OTP"
+                  aria-describedby="otpCode-error"
+                  required
+                />
+              </span>
+              <div class="field-message" id="otpCode-error" aria-live="polite">
+                @if (form.submitted && otpCodeField.hasError('required')) {
+                  <p class="field-error">{{ this.CAMPO_OTP_OBRIGATORIO }}</p>
+                } @else if (form.submitted && otpCodeMismatch) {
+                  <p class="field-error">{{ this.CAMPO_OTP_INVALIDO }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="delivery-tip">
+              <img src="/assets/nexo/email-aviso.svg" alt="" />
+              <p>Não encontrou a mensagem? Confira também a pasta de spam.</p>
+            </div>
+
+            <!-- <a class="submit-button" routerLink="/login">
+              <span>Validar código OTP</span>
+              <img src="/assets/nexo/seta-esquerda-branca.svg" alt="" />
+            </a> -->
+
+            <button class="submit-button" type="submit">
+              <span>Validar código OTP</span>
+              <img src="/assets/nexo/seta-direita.svg" alt="" />
+            </button>
+          </div>
+
+          <button class="resend-button" type="button" (click)="resendLink()">Reenviar link</button>
+
+        </div>
+
+        <a class="back-link" routerLink="/login">
+          <img src="/assets/nexo/seta-esquerda.svg" alt="" />
+          <span>Voltar para login</span>
+        </a>
+
+      </form>
+
+      <footer class="portal-footer">
+        <span></span>
+        <div>
+          <span>© Nexo</span>
+          <a href="#" (click)="$event.preventDefault()">Fale com o suporte</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+</main>

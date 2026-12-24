@@ -1,1 +1,35 @@
-<p>senha-redefinida-sucesso works!</p>
+<main class="login-page">
+  <div class="login-shell">
+    <app-default-login-layout></app-default-login-layout>
+
+    <section class="auth-panel" aria-labelledby="senha-redefinida-sucesso-title">
+      <header class="portal-header">
+        <span>PORTAL DA CONTA</span>
+        <span class="access-badge">CONCLUÍDO</span>
+      </header>
+
+      <div class="login-form">
+        <div class="form-intro">
+          <span class="step-icon">
+            <img src="/assets/nexo/escudo.svg" alt="" />
+          </span>
+          <h2 id="senha-redefinida-sucesso-title">Senha redefinida</h2>
+          <p>Sua senha foi atualizada. Agora você pode entrar com a nova senha.</p>
+        </div>
+
+        <a class="submit-button" routerLink="/login">
+          <span>Voltar para login</span>
+          <img src="/assets/nexo/seta-direita.svg" alt="" />
+        </a>
+      </div>
+
+      <footer class="portal-footer">
+        <span></span>
+        <div>
+          <span>© Nexo</span>
+          <a href="#" (click)="$event.preventDefault()">Fale com o suporte</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+</main>

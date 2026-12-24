@@ -1,0 +1,13 @@
+// Complementa login.scss, carregado antes deste arquivo em senha-redefinida-sucesso.ts.
+.submit-button {
+  margin-top: 0;
+}
+
+// Em telas baixas vale o tamanho compacto de login-responsivo.scss.
+@media (min-height: 900px) {
+  .step-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+  }
+}

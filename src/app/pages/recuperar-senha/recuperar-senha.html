@@ -37,9 +37,9 @@
             </span>
             <div class="field-message" id="email-error" aria-live="polite">
               @if (form.submitted && emailField.hasError('required')) {
-                <p class="field-error">{{ CAMPO_EMAIL_OBRIGATORIO }}</p>
+                <p class="field-error">{{ this.CAMPO_EMAIL_OBRIGATORIO }}</p>
               } @else if (form.submitted && emailField.hasError('email')) {
-                <p class="field-error">{{ CAMPO_EMAIL_INVALIDO }}</p>
+                <p class="field-error">{{ this.CAMPO_EMAIL_INVALIDO }}</p>
               }
             </div>
           </div>
@@ -52,7 +52,7 @@
 
         <a class="back-link" routerLink="/login">
           <img src="/assets/nexo/seta-esquerda.svg" alt="" />
-          <span>Voltar para entrar</span>
+          <span>Voltar para login</span>
         </a>
       </form>
 

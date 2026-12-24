@@ -1,0 +1,53 @@
+// Complementa login.scss, carregado antes deste arquivo em validar-codigo-otp.ts.
+.fields {
+  gap: 7px;
+}
+
+.delivery-tip {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 15px;
+  border-radius: 10px;
+  background: #eaf1ff;
+}
+
+.delivery-tip img {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+
+.delivery-tip p {
+  margin: 0;
+  color: #102044;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.resend-button {
+  align-self: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #174db6;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.back-link img {
+  width: 16px;
+  height: 16px;
+}
