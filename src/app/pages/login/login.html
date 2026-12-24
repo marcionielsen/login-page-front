@@ -8,7 +8,7 @@
         <span class="access-badge">ACESSO</span>
       </header>
 
-      <form class="login-form" (ngSubmit)="submit()">
+      <form class="login-form" #form="ngForm" (ngSubmit)="submit(form)">
         <div class="form-intro">
           <span class="step-icon">
             <img src="/assets/nexo/cadeado.svg" alt="" />
@@ -18,30 +18,46 @@
         </div>
 
         <div class="fields">
-          <label class="field">
-            <span>E-mail</span>
+          <div class="field">
+            <label for="email">E-mail</label>
             <span class="input-wrap">
               <img src="/assets/nexo/email.svg" alt="" />
               <input
+                id="email"
                 type="email"
                 name="email"
                 [(ngModel)]="email"
+                #emailField="ngModel"
+                email
                 placeholder="nome@exemplo.com"
                 autocomplete="email"
+                aria-describedby="email-error"
+                required
               />
             </span>
-          </label>
+            <div class="field-message" id="email-error" aria-live="polite">
+              @if (form.submitted && emailField.hasError('required')) {
+                <p class="field-error">{{ CAMPO_EMAIL_OBRIGATORIO }}</p>
+              } @else if (form.submitted && emailField.hasError('email')) {
+                <p class="field-error">{{ CAMPO_EMAIL_INVALIDO }}</p>
+              }
+            </div>
+          </div>
 
-          <label class="field">
-            <span>Senha</span>
+          <div class="field">
+            <label for="password">Senha</label>
             <span class="input-wrap">
               <img src="/assets/nexo/cadeado-campo.svg" alt="" />
               <input
+                id="password"
                 [type]="passwordVisible ? 'text' : 'password'"
                 name="password"
                 [(ngModel)]="password"
+                #passwordField="ngModel"
                 placeholder="Digite sua senha"
                 autocomplete="current-password"
+                aria-describedby="password-error"
+                required
               />
               <button
                 class="password-toggle"
@@ -52,7 +68,12 @@
                 <img src="/assets/nexo/mostrar-senha.svg" alt="" />
               </button>
             </span>
-          </label>
+            <div class="field-message" id="password-error" aria-live="polite">
+              @if (form.submitted && passwordField.hasError('required')) {
+                <p class="field-error">{{ CAMPO_SENHA_OBRIGATORIO }}</p>
+              }
+            </div>
+          </div>
 
           <div class="access-options">
             <label class="remember">
@@ -70,7 +91,8 @@
 
         <p class="create-account">
           Ainda não tem conta?
-          <a href="#" (click)="$event.preventDefault()">Criar conta</a>
+          <!-- <a href="#" (click)="$event.preventDefault()">Criar conta</a> -->
+           <a routerLink="/criar-conta">Criar conta</a>
         </p>
       </form>
 

@@ -1,0 +1,17 @@
+@use '../../../styles/variables' as *;
+
+// Complementa login.scss, carregado antes deste arquivo em criar-conta.ts.
+.input-wrap {
+  background: $primary-color;
+}
+
+.sign-in {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  color: #4e607d;
+  font-size: 14px;
+  line-height: 20px;
+}
+

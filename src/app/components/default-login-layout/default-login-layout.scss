@@ -3,8 +3,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 500px;
-  min-height: 760px;
+  width: 100%;
+  box-sizing: border-box;
   padding: 40px 40px 38px;
   overflow: hidden;
   border-radius: 26px;
@@ -23,13 +23,11 @@
   width: 36px;
   height: 36px;
   place-items: center;
-  border-radius: 8px;
-  background: #fff;
 }
 
 .brand-mark img {
-  width: 24px;
-  height: 24px;
+  width: 36px;
+  height: 36px;
 }
 
 .brand-name {
@@ -40,12 +38,14 @@
 }
 
 .brand-orbit {
-  position: absolute;
-  top: 206px;
-  left: 40px;
+  // Ocupa até 348px e encolhe quando a tela é baixa, sem aumentar o painel.
+  flex: 1 1 0;
+  align-self: center;
   width: 420px;
-  height: 348px;
-  max-width: none;
+  max-width: 100%;
+  min-height: 0;
+  max-height: 348px;
+  margin: 16px 0;
   object-fit: contain;
 }
 

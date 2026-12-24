@@ -1,31 +1,43 @@
+@use '../../../styles/variables' as *;
+
 .login-page {
-  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
+  border-radius: 26px;
   padding: 20px;
-  background: #dfe7f1;
+  background: #E2E7FF; //# dfe7f1;
   font-family: Roboto, Arial, sans-serif;
 }
 
 .login-shell {
   display: grid;
-  grid-template-columns: 500px 720px;
+  grid-template-columns: minmax(360px, 500px) minmax(400px, 720px);
   width: 1240px;
-  max-width: calc(100vw - 40px);
-  min-height: 800px;
-  padding: 20px;
+  max-width: 100%;
+  min-height: 860px;
+  padding: 20px 0 20px 20px;
   border-radius: 26px;
-  background: #fff;
+  background: $primary-color;
   box-sizing: border-box;
+}
+
+// Estica o painel azul até a altura do formulário.
+app-default-login-layout {
+  display: grid;
 }
 
 .auth-panel {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  min-height: 760px;
-  padding: 30px 160px 23px;
+  justify-items: center;
+  row-gap: 24px;
+  padding: 30px 0 23px;
+  border-radius: 26px;
   box-sizing: border-box;
-  background: #fff;
+  background: $primary-color;
 }
 
 .portal-header,
@@ -105,7 +117,7 @@
 .fields {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 4px;
 }
 
 .field {
@@ -116,6 +128,28 @@
   font-size: 14px;
   line-height: 18px;
   font-weight: 500;
+}
+
+// Reserva a linha da mensagem para o formulário não mudar de altura.
+.field-message {
+  min-height: 17px;
+}
+
+.field-hint {
+  margin: 0;
+  color: #4e607d;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 400;
+}
+
+.field-error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 400;
+  cursor: default;
 }
 
 .input-wrap {
@@ -205,6 +239,7 @@ a {
 
 .submit-button {
   height: 50px;
+  margin-top: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -258,35 +293,4 @@ a {
 
 .portal-footer a {
   font-weight: 700;
-}
-
-@media (max-width: 900px) {
-  .login-page {
-    padding: 0;
-  }
-
-  .login-shell {
-    display: block;
-    width: 100%;
-    max-width: none;
-    min-height: 100vh;
-    padding: 0;
-    border-radius: 0;
-  }
-
-  .auth-panel {
-    min-height: 100vh;
-    padding: 24px 20px;
-  }
-
-  .portal-header,
-  .login-form,
-  .portal-footer {
-    width: 100%;
-  }
-
-  .login-form {
-    max-width: 400px;
-    justify-self: center;
-  }
 }
